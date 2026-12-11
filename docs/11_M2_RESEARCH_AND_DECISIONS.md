@@ -157,3 +157,89 @@ M2 is ready for owner review when:
 - Accessibility annotations and hardware capability traceability are included.
 
 **M2 is not approved until the owner reviews the design artifacts.**
+
+---
+
+## 10. Figma design deliverable and implementation status
+
+**Design file:** [MixCraft — M2 UI/UX Design](https://www.figma.com/design/Nrwc8P5pmT8dU505GKdcs9/MixCraft)
+
+The M2 visual design has moved from written recommendations to an editable Figma deliverable. The file contains three pages:
+
+- **Foundations:** 20 scoped variables, color/spacing/radius specimen, accessibility and hardware-capability annotations.
+- **Components:** five reusable native Figma components for confirmed/pending/disconnected fader states, local mixer status and active-bus identity; supporting channel-strip and control specimens.
+- **Responsive Screens:** 22 editable frames across Android phone portrait/landscape, Android tablet and Windows desktop, including the core console, EQ, RTA, Sends on Fader, analyzer capture, local connection, Studio, snapshots, performer monitor, Processing, Settings, phantom-power confirmation and connection/command recovery states.
+
+The file contains 24 click-through prototype interactions. Important paths include:
+- Connect Mixer → Console → Analyzer / Studio / More.
+- Analyzer → RTA → Analyzer.
+- Studio snapshot → confirmation → pending read-back.
+- More → My Monitor / Settings / Processing.
+- Channel EQ → phantom-power confirmation → pending state.
+- Pending → resynchronization path or rejection example.
+- Disconnected → local connection/retry flow.
+
+These are navigational prototype interactions only. No prototype interaction connects to a Soundcraft mixer, sends hardware commands, reads live state, plays an audio stream or simulates telemetry. Sample discovery text is labelled as example data. Fader levels, EQ values, analyzer traces and snapshot results are not presented as verified live values.
+
+### Figma library and token findings
+
+- The connected Figma workspace exposes Material 3 Design Kit and Simple Design System libraries.
+- No verified, licensed live-sound mixer UI kit was identified or adopted.
+- Mixer-specific components are custom editable Figma elements; generic UI library components were not allowed to define MixCraft's visual identity.
+- The MixCraft variable collection has 20 variables with explicit property scopes and Android/iOS code handoff syntax.
+- The current collection uses one Dark mode. A second mode is outside the available Starter-plan mode limit in this workspace; this is a Figma authoring constraint, not a requirement that the shipping app support dark mode only.
+- Five primary components are token-bound for surface, outline, meter track, active state and label color.
+
+## 11. M2 design validation and remaining risks
+
+### Preliminary contrast results
+
+Mathematical contrast checks were performed for the current draft color pairs:
+
+| Pair | Ratio |
+|---|---:|
+| Primary text on canvas | 16.44:1 |
+| Primary text on primary surface | 14.49:1 |
+| Primary text on raised surface | 12.75:1 |
+| Secondary text on canvas | 8.46:1 |
+| Secondary text on primary surface | 7.46:1 |
+| Secondary text on raised surface | 6.56:1 |
+| Active amber on canvas | 7.67:1 |
+| Active amber on primary surface | 6.76:1 |
+| Clip red on canvas | 5.11:1 |
+
+The text and accent pairs listed above clear the 4.5:1 benchmark for normal text in those tested combinations. This is not a full WCAG audit or conformance claim.
+
+**Outstanding contrast risk:** the current neutral outline `#3A414B` and meter track `#343B44` are deliberately subdued and fall below a 3:1 contrast ratio against some dark surfaces. They must not be the sole way a user identifies a control boundary, state, selection or measurement. The design requires a further non-text contrast review and likely stronger supporting values where those elements are essential.
+
+### Design validation status
+
+| Gate | Status |
+|---|---|
+| Phone portrait and landscape console | Draft screens created |
+| Tablet and Windows console | Draft screens created |
+| Main LR and Sends on Fader | Draft screens created |
+| Channel EQ and RTA | Draft screens created with explicit no-data states |
+| Analyzer source selection | Draft screens created |
+| Local connection and model/firmware context | Draft screens created; example result labelled |
+| Studio and snapshot recall confirmation | Draft screens created |
+| Performer-limited monitor view | Draft screen created; controls remain unverified until read-back |
+| Phantom-power confirmation | Draft screen created |
+| Pending, rejected and disconnected states | Draft screens created |
+| Click-through prototype paths | 24 interactions read back and verified |
+| Token scopes and platform code syntax | 20 variables verified |
+| Text contrast | Preliminary pair calculations pass for tested text colors |
+| Non-text contrast | Open; outlines and meter tracks require review |
+| Runtime touch target and TalkBack validation | Open; requires Android runtime/device validation |
+| Physical mixer capability traceability | Open; requires M1 physical tests and M3 capability registry |
+| Owner design approval | Pending |
+
+### Research and scope boundaries
+
+- M2 is still a desk-research and design pass; no moderated usability study or live-venue user test has been performed.
+- The Figma prototype is not an app prototype connected to hardware.
+- M1 physical device validation remains pending, starting with Ui12.
+- M3 architecture, transport, capability adapters, command queue/reconciliation, native DSP and digital audio acquisition are not specified by the Figma file.
+- Application implementation, dependencies and build configuration remain untouched.
+
+**Recommendation:** submit the Figma file and updated design documents for owner review. After visual and accessibility approval, complete the M1 physical hardware gates and proceed to M3 architecture/specification. Do not begin app implementation on the strength of a navigational mockup alone.
