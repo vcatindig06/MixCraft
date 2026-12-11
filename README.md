@@ -18,17 +18,20 @@ MixCraft is a local-first live-audio mixing, control and analysis platform for S
 |---|---|
 | Product decisions | Owner-confirmed baseline |
 | M1 hardware research | Desk research complete; physical hardware validation pending |
-| M2 UI/UX research | Draft design baseline prepared for review |
-| M2 wireframes / Figma prototype | Not yet created |
+| M2 UI/UX research | Desk research and design synthesis complete; draft ready for owner review |
+| M2 Figma design / prototype | Created: 22 editable screen frames and 24 click-through prototype interactions |
 | Technical architecture specification | Pending M3 |
-| App implementation | Not started |
+| App implementation | Not started; this project remains in planning/design |
 
-## Planning documents
+## Design artifacts
 
+- [MixCraft M2 Figma design file](https://www.figma.com/design/Nrwc8P5pmT8dU505GKdcs9/MixCraft)
 - [UI/UX Design System](docs/02_UI_UX_DESIGN_SYSTEM.md)
 - [M2 UX Research and Design Decisions](docs/11_M2_RESEARCH_AND_DECISIONS.md)
 
-All design documents are drafts until reviewed and approved by the owner. Hardware-specific controls remain subject to actual model, firmware and physical validation.
+The Figma file contains Foundations, Components and Responsive Screens pages. The prototype is a navigational design prototype only: it does not connect to a mixer, send commands, acquire live audio or simulate telemetry. All mixer-specific controls remain subject to actual model, firmware and physical validation.
+
+All design documents and Figma screens are drafts until reviewed and approved by the owner. M2 is not formally closed until design review, accessibility review and hardware-capability traceability review are complete.
 
 ## Important engineering principles
 
