@@ -349,3 +349,104 @@ M2 design can be submitted for approval when the design artifacts demonstrate:
 ## 15. Change control
 
 This document is a DRAFT. Changes to navigation, visual tokens, control behavior or safety interactions should be recorded in the M2 research and design decision log. No item becomes owner-approved merely because it appears in this proposal.
+
+---
+
+## 16. Figma design artifact
+
+**Figma file:** [MixCraft — M2 UI/UX Design](https://www.figma.com/design/Nrwc8P5pmT8dU505GKdcs9/MixCraft)  
+**Status:** DRAFT — editable wireframes and navigational prototype  
+**Review state:** Ready for owner review; not approved for implementation
+
+The Figma file is organized into three pages:
+
+1. **01 — Foundations:** Dark console color, spacing and radius tokens; accessibility annotations; hardware-capability and audio-path rules.
+2. **02 — Components:** Five reusable Figma components (confirmed, pending and disconnected fader states; local mixer status; active-bus chip) plus channel-strip and control specimens.
+3. **03 — Responsive Screens:** 22 editable screen frames, covering Android phone portrait/landscape, Android tablet landscape and Windows desktop.
+
+### Screen inventory
+
+| No. | Screen | Layout |
+|---:|---|---|
+| 01 | Console | Android phone portrait |
+| 02 | Console | Android phone landscape |
+| 03 | Console | Android tablet landscape |
+| 04 | Console | Windows desktop |
+| 05 | Channel EQ | Tablet |
+| 06 | RTA | Tablet |
+| 07 | Sends on Fader | Tablet |
+| 08 | Analyzer capture and source selection | Tablet |
+| 09 | Connect mixer | Android phone |
+| 10 | Studio: shows and snapshots | Android phone |
+| 11 | Snapshot recall confirmation | Android phone |
+| 12 | My Monitor: assigned performer mix | Android phone |
+| 13 | MixCraft processing workspace | Tablet |
+| 14 | Settings | Android tablet |
+| 15 | Phantom-power confirmation | Android phone |
+| 16 | Analyzer source and mode selection | Android phone |
+| 17 | More destinations | Android phone |
+| 18 | RTA empty state | Android phone |
+| 19 | Command pending | Android phone |
+| 20 | Command rejected | Android phone |
+| 21 | Connection lost and recovery | Android phone |
+| 22 | Snapshot recall pending | Android phone |
+
+### Prototype connections
+
+The file contains 24 native click-through interactions. They cover local connection to Console; Console navigation to Analyzer, Studio and More; analyzer/RTA navigation; snapshot selection, confirmation and pending read-back; More to My Monitor, Settings and Processing; channel EQ to phantom-power confirmation; pending/rejected command examples; and connection-loss/reconnect routes.
+
+These interactions are **navigation-only design behavior**. They do not send mixer commands, connect to hardware, acquire PCM audio, simulate a successful read-back or represent live telemetry. A screen that says pending remains unconfirmed; the prototype does not auto-transition it into a success state.
+
+### Token and component foundation
+
+The MixCraft variable collection contains 20 variables in one Dark mode. Every variable has an explicit property scope and Android/iOS handoff syntax. The currently available Figma Starter plan supports a single mode in this collection; additional theming modes can be designed separately if the workspace plan changes.
+
+The reusable Figma components are:
+- `Fader / Confirmed`
+- `Fader / Pending`
+- `Fader / Disconnected`
+- `Status / Local Mixer`
+- `Chip / Active Bus`
+
+Component fills, outlines, fader tracks, state thumbs and labels are bound to the MixCraft token collection. The component page includes editable channel-strip, mode and control specimens.
+
+## 17. Accessibility and contrast review
+
+Accessibility and hardware-capability annotations are included on the Foundations page. The following are preliminary contrast calculations for the current draft color pairs:
+
+| Foreground | Background | Contrast |
+|---|---|---:|
+| Primary text `#F2F4F6` | Canvas `#141619` | 16.44:1 |
+| Primary text `#F2F4F6` | Surface `#1E2228` | 14.49:1 |
+| Primary text `#F2F4F6` | Raised `#272C33` | 12.75:1 |
+| Secondary text `#AAB2BC` | Canvas `#141619` | 8.46:1 |
+| Secondary text `#AAB2BC` | Surface `#1E2228` | 7.46:1 |
+| Secondary text `#AAB2BC` | Raised `#272C33` | 6.56:1 |
+| Active amber `#FF8A00` | Canvas `#141619` | 7.67:1 |
+| Active amber `#FF8A00` | Surface `#1E2228` | 6.76:1 |
+| Clip red `#FF3B30` | Canvas `#141619` | 5.11:1 |
+
+These figures are mathematical checks of the listed color pairs, not a complete WCAG conformance claim. Actual text sizing, component states, disabled states and all rendered combinations still require review.
+
+**Known contrast follow-up:** the proposed border `#3A414B` and meter track `#343B44` are intentionally subdued. Their contrast is below 3:1 against some dark surfaces. They must not be the sole visual cue for an interactive boundary, selection, meter state or control affordance. Review these roles and raise contrast where needed before approval.
+
+### Accessibility acceptance items still open
+
+- Verify touch-target dimensions in Android dp on actual target devices; Figma canvas pixels are not a substitute for runtime dp measurement.
+- Validate keyboard focus, TalkBack labels, font scaling and numeric/step alternatives in implementation.
+- Confirm contrast for all control boundaries and disabled/pending/selected states.
+- Verify that long channel and bus labels remain available without truncating operational identity.
+- Validate large-text and reduced-motion behavior when the implementation architecture is defined.
+
+## 18. M2 design status and review gates
+
+The design artifact now demonstrates the requested phone, tablet and Windows console layouts; Main LR and Sends on Fader; channel EQ and RTA; analyzer source selection; local connection; Studio and snapshot recall; performer-limited monitor controls; processing and settings; phantom-power confirmation; pending/rejected/disconnected states; and reconnect/read-back paths.
+
+M2 is **ready for owner review as a draft**, not formally closed. The following gates remain:
+1. Owner approval of information architecture, screen density, visual system and key control behavior.
+2. Final accessibility and non-text contrast review, particularly outlines and meter tracks.
+3. Review of capability-to-control mapping against the M1 model/firmware matrix.
+4. Physical Ui12 protocol and audio-path tests remain M1 dependencies; Ui16 and Ui24R device verification remains later hardware work.
+5. M3 architecture must define transport, capability adapters, command reconciliation, audio acquisition and security before implementation.
+
+No app code, build configuration, hardware integration or live telemetry is included in this Figma deliverable.
