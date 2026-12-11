@@ -17,21 +17,24 @@ MixCraft is a local-first live-audio mixing, control and analysis platform for S
 | Area | Status |
 |---|---|
 | Product decisions | Owner-confirmed baseline |
-| M1 hardware research | Desk research complete; physical hardware validation pending |
-| M2 UI/UX research | Desk research and design synthesis complete; draft ready for owner review |
-| M2 Figma design / prototype | Created: 22 editable screen frames and 24 click-through prototype interactions |
-| Technical architecture specification | Pending M3 |
-| App implementation | Not started; this project remains in planning/design |
+| M1 hardware research | Desk research complete; physical hardware validation pending, starting with Ui12 |
+| M2 UI/UX design | **Owner-approved on 2026-12-11** |
+| M2 Figma design / prototype | Created: 22 editable screen frames, 24 click-through interactions, 20 design variables |
+| M3 architecture and technical specifications | Draft completed on a separate branch; awaiting owner technical review |
+| App implementation | Not started; no runtime code or build configuration exists |
 
-## Design artifacts
+## Design and planning artifacts
 
 - [MixCraft M2 Figma design file](https://www.figma.com/design/Nrwc8P5pmT8dU505GKdcs9/MixCraft)
 - [UI/UX Design System](docs/02_UI_UX_DESIGN_SYSTEM.md)
 - [M2 UX Research and Design Decisions](docs/11_M2_RESEARCH_AND_DECISIONS.md)
+- [M3 System Architecture](docs/03_M3_SYSTEM_ARCHITECTURE.md)
+- [M3 Domain and API Contracts](docs/04_M3_DOMAIN_AND_API_CONTRACTS.md)
+- [M3 Security, Reliability and Test Plan](docs/05_M3_SECURITY_RELIABILITY_AND_TEST_PLAN.md)
+- [M3 Architecture Decision Log](docs/12_M3_ARCHITECTURE_DECISIONS.md)
+- [M3 Implementation Roadmap and Gates](docs/13_M3_IMPLEMENTATION_ROADMAP.md)
 
-The Figma file contains Foundations, Components and Responsive Screens pages. The prototype is a navigational design prototype only: it does not connect to a mixer, send commands, acquire live audio or simulate telemetry. All mixer-specific controls remain subject to actual model, firmware and physical validation.
-
-All design documents and Figma screens are drafts until reviewed and approved by the owner. M2 is not formally closed until design review, accessibility review and hardware-capability traceability review are complete.
+The Figma prototype is navigational only: it does not connect to a mixer, send commands, acquire live audio or simulate telemetry. Accessibility/runtime validation and physical hardware-capability tests remain required before release.
 
 ## Important engineering principles
 
@@ -47,8 +50,8 @@ All design documents and Figma screens are drafts until reviewed and approved by
 
 - M0 — Scope and requirements lock
 - M1 — Soundcraft hardware research and technical feasibility
-- M2 — UI/UX research and design
-- M3 — Architecture and specifications
+- M2 — UI/UX research and design — owner-approved
+- M3 — Architecture and specifications — draft for review
 - M4–M18 — Implementation, integrations, cross-platform delivery and release
 
-See the milestone plan and the design documents as they are added to this repository.
+See the milestone and planning documents for current gates.
