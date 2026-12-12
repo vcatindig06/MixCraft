@@ -1,26 +1,26 @@
 # MixCraft M3 — Architecture Decision Log
 
-**Status:** DRAFT — recommendations for owner review  
+**Status:** OWNER-APPROVED — M3 architecture decisions  
 **Version:** 0.1.0  
-**Date:** 2026-12-11  
+**Date:** 2026-12-12  
 **Milestone:** M3 — Architecture and technical specifications
 
-This log records the architecture options and the recommended direction. A recommendation in this file is not owner-approved until accepted.
+This log records the owner-approved M3 architecture baseline. Proof-of-concept and physical hardware gates remain open where stated.
 
 ## 1. Summary of recommended decisions
 
 | ID | Decision area | Recommendation | Status |
 |---|---|---|---|
-| ADR-M3-01 | Application architecture | Modular monolith with shared Kotlin domain/application modules | Proposed |
-| ADR-M3-02 | Cross-platform UI | Kotlin Multiplatform + Compose Multiplatform; Android first | Proposed |
-| ADR-M3-03 | Mixer protocol | Native Kotlin Soundcraft Ui adapter; community library used as reference/test harness only | Proposed |
-| ADR-M3-04 | Source of truth and commands | Mixer-confirmed state store + serialized command queue + read-back reconciliation | Proposed |
-| ADR-M3-05 | Local data | SQLite-backed local-first repositories; no cloud dependency for mixer control | Proposed |
-| ADR-M3-06 | Audio acquisition | Independent platform audio backends, separate from mixer WebSocket control | Proposed |
-| ADR-M3-07 | DSP | Shared C++ processing engine, platform audio backends | Proposed |
-| ADR-M3-08 | Plug-in hosting | Format-specific host adapters; JUCE evaluated as a candidate, not yet locked | Open / proof required |
-| ADR-M3-09 | Android USB audio | Support tested stereo baseline; multichannel only after device proof | Proposed |
-| ADR-M3-10 | Backend/cloud | No backend required for local-control MVP | Proposed |
+| ADR-M3-01 | Application architecture | Modular monolith with shared Kotlin domain/application modules | Owner-approved |
+| ADR-M3-02 | Cross-platform UI | Kotlin Multiplatform + Compose Multiplatform; Android first | Owner-approved |
+| ADR-M3-03 | Mixer protocol | Native Kotlin Soundcraft Ui adapter; community library used as reference/test harness only | Owner-approved |
+| ADR-M3-04 | Source of truth and commands | Mixer-confirmed state store + serialized command queue + read-back reconciliation | Owner-approved |
+| ADR-M3-05 | Local data | SQLite-backed local-first repositories; no cloud dependency for mixer control | Owner-approved |
+| ADR-M3-06 | Audio acquisition | Independent platform audio backends, separate from mixer WebSocket control | Owner-approved |
+| ADR-M3-07 | DSP | Shared C++ processing engine, platform audio backends; custom C++ core first | Owner-approved |
+| ADR-M3-08 | Plug-in hosting | AUv3 iOS and VST3 Windows direction; Android remains proof-of-concept-only; no JUCE dependency in M4 | Approved direction; proof required |
+| ADR-M3-09 | Android USB audio | Support tested stereo baseline; multichannel only after device proof | Owner-approved |
+| ADR-M3-10 | Backend/cloud | No backend required for local-control MVP | Owner-approved |
 
 ## 2. ADR-M3-01 — Modular monolith, not microservices
 
@@ -108,7 +108,7 @@ These observations are not a substitute for a physical test record.
 - No cloud identity, sync, community or remote database is required for local mixing MVP.
 - If cloud features are introduced later, they must be optional and must not enter the live command path.
 
-**Open implementation selection:** SQLDelight or a small platform SQLite adapter can be chosen during the implementation spike after schema migration/export tests.
+**M4 persistence selection:** SQLDelight 2.4.1 is the selected KMP/SQLite implementation candidate. Its schema, Android driver, migration/export behavior and platform support must pass M4 tests before it becomes a release dependency.
 
 ## 7. ADR-M3-06 — Audio acquisition is a separate subsystem
 
@@ -165,13 +165,15 @@ This reflects AOSP's documented Android UAC1 host baseline of one or two channel
 
 **Recommendation:** the first release has no mandatory remote API, account system or multi-tenant service. Future sync/community features must be a separate product phase with their own privacy, auth, storage, retention and deletion contracts.
 
-## 12. Owner decisions required to close M3
+## 12. Owner approval record
 
-1. Approve Kotlin Multiplatform + Compose Multiplatform as the shared UI/application direction.
-2. Approve the native Kotlin Soundcraft adapter strategy and use of the community library as reference only.
-3. Approve the C++ DSP core/native audio backend boundary.
-4. Confirm whether JUCE should proceed to a platform/licensing proof-of-concept or whether a custom C++ engine should be the first candidate.
-5. Accept the staged third-party plug-in host plan (AUv3 iOS, VST3 Windows, Android proof-of-concept).
-6. Accept SQLite local-first data and no mandatory backend in MVP.
+The owner granted standing approval for the M3 technical baseline on **2026-12-12**:
 
-No application code has been written as part of these recommendations.
+1. Kotlin Multiplatform + Compose Multiplatform; Android first.
+2. Native Kotlin Soundcraft Ui adapter; the community protocol project remains reference/test material, not an official API or production runtime dependency.
+3. SQLite local-first storage with no required cloud account/backend for local mixer control; SQLDelight 2.4.1 selected for the M4 persistence spike.
+4. Shared C++ DSP core and native platform audio backends; start with a small custom C++ engine and do not add JUCE in M4.
+5. AUv3 iOS and VST3 Windows are the target plug-in directions; Android hosting remains experimental and hidden unless proven.
+6. Android USB stereo capture is the initial test scope; multichannel remains experimental and must be proven per device/interface.
+
+This approval authorizes M4 project foundation work. It does not waive M1 physical hardware validation or the M5 command-safety acceptance gate.
