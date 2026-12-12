@@ -1,6 +1,6 @@
 # MixCraft M2 — UX Research and Design Decision Log
 
-**Status:** DRAFT — research synthesis  
+**Status:** OWNER-APPROVED M2 RESEARCH SYNTHESIS  
 **Version:** 0.1.0  
 **Date:** 2026-12-11  
 **Milestone:** M2 — UI/UX research and design
@@ -242,4 +242,9 @@ The text and accent pairs listed above clear the 4.5:1 benchmark for normal text
 - M3 architecture, transport, capability adapters, command queue/reconciliation, native DSP and digital audio acquisition are not specified by the Figma file.
 - Application implementation, dependencies and build configuration remain untouched.
 
-**Recommendation:** submit the Figma file and updated design documents for owner review. After visual and accessibility approval, complete the M1 physical hardware gates and proceed to M3 architecture/specification. Do not begin app implementation on the strength of a navigational mockup alone.
+**M2 approval:** the owner approved the M2 design baseline on 2026-12-11. PR #1 merged the M2 planning documents into `main`. This approval closes the M2 design deliverable; it does not complete the physical M1 hardware tests or runtime accessibility QA. M3 architecture/specification is the next planning milestone. Do not begin implementation until M3 decisions and required proof gates are approved.
+
+
+## 12. Owner approval record
+
+M2 was approved by the owner on **2026-12-11**. PR #1 (`docs(m2): establish MixCraft UI/UX design baseline`) was merged into `main` at commit `7490149400d6ad7138805793e550803f0ad6a7b8`. The Figma prototype and written research are accepted as the M2 design baseline. Outstanding runtime accessibility and physical hardware validation items remain explicit gates for later implementation and release.
