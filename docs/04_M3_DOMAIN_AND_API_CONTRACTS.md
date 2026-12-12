@@ -1,8 +1,8 @@
 # MixCraft M3 — Domain Model and Internal API Contracts
 
-**Status:** DRAFT — internal contract proposal  
+**Status:** OWNER-APPROVED — M3 internal domain and API baseline  
 **Version:** 0.1.0  
-**Date:** 2026-12-11  
+**Date:** 2026-12-12  
 **Milestone:** M3 — Architecture and technical specifications  
 **Depends on:** `docs/03_M3_SYSTEM_ARCHITECTURE.md`
 
@@ -368,3 +368,8 @@ Exports must include a schema version and product version. Import must validate 
 - Direct mixer audio is represented only when a separately validated PCM source exists.
 - Plugin host format availability comes from the active platform adapter.
 - All unit and fixture tests can run without a physical mixer; hardware acceptance tests remain explicitly separate.
+
+
+## Owner approval record
+
+The owner approved these internal contracts as the shared implementation baseline on **2026-12-12**. Device wire-protocol payloads, parameter conversions and model-specific capability claims remain evidence-gated and must be verified against fixtures and physical hardware before write controls are enabled.
