@@ -19,9 +19,10 @@ MixCraft is a local-first live-audio mixing, control and analysis platform for S
 | Product decisions | Owner-confirmed baseline |
 | M1 hardware research | Desk research complete; physical hardware validation pending, starting with Ui12 |
 | M2 UI/UX design | **Owner-approved on 2026-12-11** |
-| M2 Figma design / prototype | Created: 22 editable screen frames, 24 click-through interactions, 20 design variables |
+| M2 Figma design / prototype | 22 editable screen frames, 24 click-through interactions, 20 design variables |
 | M3 architecture and technical specifications | **Owner-approved on 2026-12-12**; baseline merged to `main` |
-| App implementation | M4 Android foundation authorized; implementation begins on a separate feature branch |
+| M4 Android foundation | Initial Android/KMP application shell and safe console preview added on `feat/m4-android-foundation`; build verification pending |
+| M5 mixer control | Not started; physical Ui12 proof and read-back gates remain mandatory |
 
 ## Design and planning artifacts
 
@@ -34,8 +35,9 @@ MixCraft is a local-first live-audio mixing, control and analysis platform for S
 - [M3 Architecture Decision Log](docs/12_M3_ARCHITECTURE_DECISIONS.md)
 - [M3 Implementation Roadmap and Gates](docs/13_M3_IMPLEMENTATION_ROADMAP.md)
 - [M3 Proof-of-Concept Plan](docs/14_M3_PROOF_OF_CONCEPT_PLAN.md)
+- [M4 Android Foundation Implementation](docs/15_M4_ANDROID_FOUNDATION_IMPLEMENTATION.md)
 
-The Figma prototype is navigational only: it does not connect to a mixer, send commands, acquire live audio or simulate telemetry. Accessibility/runtime validation and physical hardware-capability tests remain required before release.
+The Figma prototype is navigational only: it does not connect to a mixer, send commands, acquire live audio or simulate telemetry. Runtime accessibility validation and physical hardware-capability tests remain required.
 
 ## Important engineering principles
 
@@ -45,18 +47,24 @@ The Figma prototype is navigational only: it does not connect to a mixer, send c
 4. Local mixer operation must not depend on internet access or cloud authentication.
 5. No fabricated meter, RTA, waveform, telemetry or connection status.
 6. High-impact actions require explicit context and safeguards.
-7. Implementation begins only after the required product, UX, architecture, security and test specifications are approved.
+7. M4 demo data is channel identity metadata only. Meter values, fader levels and mixer status are not fabricated.
+8. No physical mixer writes are enabled before M5 acceptance.
 
 ## Milestones
 
 - M0 — Scope and requirements lock
-- M1 — Soundcraft hardware research and technical feasibility
-- M2 — UI/UX research and design — owner-approved
-- M3 — Architecture and specifications — owner-approved — draft for review
-- M4 — Android project foundation (in progress); M5+ — mixer control, audio acquisition, DSP and cross-platform delivery
+- M1 — Soundcraft hardware research and technical feasibility; physical Ui12 validation pending
+- M2 — UI/UX research and design; owner-approved
+- M3 — Architecture and specifications; owner-approved
+- M4 — Android foundation and Compose/KMP proof of concept; implementation branch in progress
+- M5+ — Ui12 physical control proof, processing, audio acquisition, DSP, cross-platform delivery and release
 
-See the M3 architecture, domain contracts, security/test plan, decision log, implementation roadmap and POC plan for current technical gates.
+See the M3 architecture, domain contracts, security/test plan, decision log, implementation roadmap and POC plan for technical gates.
 
 ## M3 technical approval record
 
 The owner granted standing implementation approval on **2026-12-12**. The M3 architecture baseline is approved for Android-first development: Kotlin Multiplatform + Compose Multiplatform, native Kotlin Soundcraft adapter, SQLite local-first persistence, shared C++ DSP core, Android Oboe/AAudio, iOS Core Audio/AUv3, Windows WASAPI/VST3. Android third-party plug-in hosting and multichannel USB remain experimental. This approval does not waive physical Ui12 validation or permit write-capable mixer controls before M5 acceptance.
+
+## M4 build notes
+
+The Android foundation uses the pinned Gradle distribution in CI. The initial CI run is the source of truth for build/test status. iOS device/simulator execution requires macOS and Xcode; Windows desktop packaging and input-device validation remain separate platform gates.

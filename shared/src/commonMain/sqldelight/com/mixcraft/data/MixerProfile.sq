@@ -1,0 +1,36 @@
+CREATE TABLE mixer_profile (
+    id TEXT NOT NULL PRIMARY KEY,
+    display_name TEXT NOT NULL,
+    host TEXT NOT NULL,
+    preferred_model TEXT,
+    last_seen_model TEXT,
+    last_seen_firmware TEXT,
+    created_at_epoch_ms INTEGER NOT NULL,
+    updated_at_epoch_ms INTEGER NOT NULL
+);
+
+selectAll:
+SELECT *
+FROM mixer_profile
+ORDER BY display_name COLLATE NOCASE;
+
+selectById:
+SELECT *
+FROM mixer_profile
+WHERE id = ?;
+
+insertProfile:
+INSERT OR REPLACE INTO mixer_profile (
+    id,
+    display_name,
+    host,
+    preferred_model,
+    last_seen_model,
+    last_seen_firmware,
+    created_at_epoch_ms,
+    updated_at_epoch_ms
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+deleteById:
+DELETE FROM mixer_profile
+WHERE id = ?;
