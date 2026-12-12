@@ -1,13 +1,13 @@
 # MixCraft UI/UX Design System
 
-**Status:** DRAFT — M2 research baseline  
+**Status:** OWNER-APPROVED DESIGN BASELINE — M2 completed  
 **Version:** 0.1.0  
 **Date:** 2026-12-11  
 **Milestone:** M2 — UI/UX research and design  
 **Platforms:** Android first; iOS and Windows planned  
 **Hardware priority:** Ui12 → Ui16 → Ui24R
 
-> This document defines the proposed interaction and visual system. It is not an implementation specification or final Figma design. Mixer-specific controls must remain conditional on the connected model, firmware and verified capabilities.
+> This owner-approved document defines the M2 interaction and visual baseline. The linked Figma file is an editable, navigational design prototype, not a hardware-connected app or implementation specification. Mixer-specific controls must remain conditional on the connected model, firmware and verified capabilities.
 
 ## 1. Product design intent
 
@@ -442,11 +442,15 @@ These figures are mathematical checks of the listed color pairs, not a complete 
 
 The design artifact now demonstrates the requested phone, tablet and Windows console layouts; Main LR and Sends on Fader; channel EQ and RTA; analyzer source selection; local connection; Studio and snapshot recall; performer-limited monitor controls; processing and settings; phantom-power confirmation; pending/rejected/disconnected states; and reconnect/read-back paths.
 
-M2 is **ready for owner review as a draft**, not formally closed. The following gates remain:
-1. Owner approval of information architecture, screen density, visual system and key control behavior.
-2. Final accessibility and non-text contrast review, particularly outlines and meter tracks.
-3. Review of capability-to-control mapping against the M1 model/firmware matrix.
-4. Physical Ui12 protocol and audio-path tests remain M1 dependencies; Ui16 and Ui24R device verification remains later hardware work.
-5. M3 architecture must define transport, capability adapters, command reconciliation, audio acquisition and security before implementation.
+M2 design baseline was **approved by the owner on 2026-12-11**. M2 is closed as a design deliverable, with implementation and validation dependencies remaining:
+1. Runtime accessibility validation (Android dp touch targets, TalkBack, keyboard focus, text scaling and non-text contrast) remains an implementation/QA gate.
+2. Capability-to-control mapping must be checked against physical model/firmware evidence; no hardware-specific feature is considered proven by the Figma prototype.
+3. Physical Ui12 protocol and audio-path tests remain M1 dependencies; Ui16 and Ui24R device verification follows later.
+4. M3 architecture, transport, capability adapters, command reconciliation, audio acquisition, DSP/plugin boundaries and security are specified separately before implementation.
 
 No app code, build configuration, hardware integration or live telemetry is included in this Figma deliverable.
+
+
+### Approval record
+
+The owner approved the M2 UI/UX design baseline on **2026-12-11**. The baseline and Figma artifact were merged into the repository's `main` branch through PR #1. This approval covers the planning/design deliverable; it does not waive physical hardware validation, accessibility QA, or M3 technical approval.
