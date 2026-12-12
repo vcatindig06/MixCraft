@@ -13,7 +13,7 @@ kotlin {
         namespace = "com.mixcraft.shared"
         compileSdk = 37
         minSdk = 26
-        compilerOptions.configure {
+        compilerOptions {
             jvmTarget.set(JvmTarget.JVM_17)
         }
     }
@@ -40,21 +40,30 @@ kotlin {
             implementation(compose.ui)
             implementation(libs.sqldelight.runtime)
         }
+
         commonTest.dependencies {
             implementation(kotlin("test"))
         }
+
         androidMain.dependencies {
             implementation(libs.sqldelight.android.driver)
         }
+
         iosMain.dependencies {
             implementation(libs.sqldelight.native.driver)
         }
-        desktopMain.dependencies {
-            implementation(compose.desktop.currentOs)
+
+        val desktopMain by getting {
+            dependencies {
+                implementation(compose.desktop.currentOs)
+            }
         }
-        desktopTest.dependencies {
-            implementation(libs.sqldelight.sqlite.driver)
-            implementation(kotlin("test"))
+
+        val desktopTest by getting {
+            dependencies {
+                implementation(libs.sqldelight.sqlite.driver)
+                implementation(kotlin("test"))
+            }
         }
     }
 }
@@ -67,8 +76,9 @@ compose.desktop {
 
 sqldelight {
     databases {
-        create("MixCraftDatabase") {
+        register("MixCraftDatabase") {
             packageName.set("com.mixcraft.data.db")
+            srcDirs.setFrom("src/commonMain/sqldelight")
         }
     }
 }
