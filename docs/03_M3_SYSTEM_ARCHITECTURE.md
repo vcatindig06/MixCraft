@@ -1,13 +1,13 @@
 # MixCraft M3 — System Architecture
 
-**Status:** DRAFT — architecture recommendation for owner review  
+**Status:** OWNER-APPROVED — M3 architecture baseline  
 **Version:** 0.1.0  
-**Date:** 2026-12-11  
+**Date:** 2026-12-12  
 **Milestone:** M3 — Architecture and technical specifications  
 **Product baseline:** M0–M2 owner-approved; M1 physical hardware validation remains open  
-**Implementation status:** Not started
+**Implementation status:** M4 Android foundation authorized; M5 hardware writes remain gated
 
-> This document describes proposed boundaries and contracts. It does not authorize app implementation, imply physical device validation, or promote community protocol behavior to an official Soundcraft API.
+> This owner-approved document defines the implementation baseline and authorizes the staged M4 Android foundation. It does not imply physical device validation, authorize unrestricted mixer writes, or promote community protocol behavior to an official Soundcraft API.
 
 ## 1. Executive recommendation
 
@@ -462,3 +462,8 @@ M1 physical hardware gates remain separate prerequisites. M3 architecture can be
 ---
 
 **Scope notice:** No application code, build configuration, hardware integration, database migration or live mixer command is part of this architecture document.
+
+
+## Owner approval record
+
+The owner granted standing technical and implementation approval on **2026-12-12**. The approved baseline is Kotlin Multiplatform + Compose Multiplatform; native Kotlin Soundcraft adapter; SQLite local-first persistence; audio acquisition independent from mixer control; shared C++ DSP core with native audio backends; AUv3 on iOS and VST3 on Windows as platform-specific hosting directions. Android third-party plug-in hosting and multichannel USB remain proof-of-concept-only. Physical Ui12/Ui16/Ui24R validation remains mandatory and is not replaced by this approval.
