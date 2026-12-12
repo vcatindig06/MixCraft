@@ -1,12 +1,12 @@
 # MixCraft M3 — Implementation Roadmap and Handoff Gates
 
-**Status:** DRAFT — sequencing proposal  
+**Status:** OWNER-APPROVED — implementation roadmap  
 **Version:** 0.1.0  
-**Date:** 2026-12-11  
+**Date:** 2026-12-12  
 **Milestone:** M3 — Architecture and specifications  
-**Implementation authorization:** Not granted by this document
+**Implementation authorization:** Granted for M4 Android foundation; M5 hardware writes remain gated
 
-This roadmap converts the architecture proposal into a dependency-ordered delivery plan. It is a planning artifact; it does not create source code, configure builds or authorize hardware writes.
+This owner-approved roadmap converts the architecture baseline into a dependency-ordered delivery plan. M4 Android foundation work is authorized; physical mixer command writes remain disabled until M5 hardware acceptance.
 
 ## 1. Delivery principles
 
@@ -220,14 +220,13 @@ Suggested parallel workstreams after M3 approval:
 
 Do not allow parallel workstreams to define separate sources of truth or duplicate capability logic. All workstreams consume the same shared-domain contracts and capability registry.
 
-## 13. Owner decisions required before M4 implementation
+## 13. Owner-approved M4 handoff decisions
 
-1. Approve KMP + Compose Multiplatform as the shared UI direction.
-2. Approve native Kotlin Soundcraft adapter with community protocol library as reference only.
-3. Approve C++ DSP core/native platform audio backends as the candidate design.
-4. Choose whether to run a JUCE proof-of-concept or a custom C++ DSP/host prototype first.
-5. Approve the platform plug-in direction: AUv3 iOS, VST3 Windows, Android proof required.
-6. Confirm the first Android device/API test matrix and physical Ui12 test access.
-7. Confirm SQLite library choice after migration/export spike.
+The owner approved the M3 technical baseline and authorized M4 implementation on **2026-12-12**. The initial handoff is:
 
-Until those choices are approved and M1 physical safety gates are complete, this roadmap remains a planning proposal. No app source code or dependencies have been added.
+1. Build the Android app entry point and shared KMP/Compose module using the compatible Kotlin/Compose/AGP toolchain.
+2. Use native Kotlin for the Soundcraft adapter, but keep all physical write commands disabled until M5 device validation.
+3. Use SQLDelight 2.4.1 for the first SQLite schema/migration proof.
+4. Keep DSP and third-party plug-in hosting outside M4; the first native DSP spike will use custom C++.
+5. Keep Android multichannel USB and Android third-party plug-in hosting experimental.
+6. Implement only truthful connection, disconnected, loading, empty and diagnostic states until real integrations provide data.
