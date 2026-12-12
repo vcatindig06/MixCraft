@@ -33,6 +33,7 @@ MixCraft is a local-first live-audio mixing, control and analysis platform for S
 - [M3 Security, Reliability and Test Plan](docs/05_M3_SECURITY_RELIABILITY_AND_TEST_PLAN.md)
 - [M3 Architecture Decision Log](docs/12_M3_ARCHITECTURE_DECISIONS.md)
 - [M3 Implementation Roadmap and Gates](docs/13_M3_IMPLEMENTATION_ROADMAP.md)
+- [M3 Proof-of-Concept Plan](docs/14_M3_PROOF_OF_CONCEPT_PLAN.md)
 
 The Figma prototype is navigational only: it does not connect to a mixer, send commands, acquire live audio or simulate telemetry. Accessibility/runtime validation and physical hardware-capability tests remain required before release.
 
