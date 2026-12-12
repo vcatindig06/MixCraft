@@ -20,8 +20,8 @@ MixCraft is a local-first live-audio mixing, control and analysis platform for S
 | M1 hardware research | Desk research complete; physical hardware validation pending, starting with Ui12 |
 | M2 UI/UX design | **Owner-approved on 2026-12-11** |
 | M2 Figma design / prototype | Created: 22 editable screen frames, 24 click-through interactions, 20 design variables |
-| M3 architecture and technical specifications | Draft completed on a separate branch; awaiting owner technical review |
-| App implementation | Not started; no runtime code or build configuration exists |
+| M3 architecture and technical specifications | **Owner-approved on 2026-12-12**; baseline merged to `main` |
+| App implementation | M4 Android foundation authorized; implementation begins on a separate feature branch |
 
 ## Design and planning artifacts
 
@@ -52,7 +52,11 @@ The Figma prototype is navigational only: it does not connect to a mixer, send c
 - M0 — Scope and requirements lock
 - M1 — Soundcraft hardware research and technical feasibility
 - M2 — UI/UX research and design — owner-approved
-- M3 — Architecture and specifications — draft for review
-- M4–M18 — Implementation, integrations, cross-platform delivery and release
+- M3 — Architecture and specifications — owner-approved — draft for review
+- M4 — Android project foundation (in progress); M5+ — mixer control, audio acquisition, DSP and cross-platform delivery
 
-See the milestone and planning documents for current gates.
+See the M3 architecture, domain contracts, security/test plan, decision log, implementation roadmap and POC plan for current technical gates.
+
+## M3 technical approval record
+
+The owner granted standing implementation approval on **2026-12-12**. The M3 architecture baseline is approved for Android-first development: Kotlin Multiplatform + Compose Multiplatform, native Kotlin Soundcraft adapter, SQLite local-first persistence, shared C++ DSP core, Android Oboe/AAudio, iOS Core Audio/AUv3, Windows WASAPI/VST3. Android third-party plug-in hosting and multichannel USB remain experimental. This approval does not waive physical Ui12 validation or permit write-capable mixer controls before M5 acceptance.
