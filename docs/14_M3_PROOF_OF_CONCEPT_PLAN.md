@@ -1,18 +1,18 @@
 # MixCraft M3 — Proof-of-Concept Plan
 
-**Status:** DRAFT — engineering experiment plan  
+**Status:** OWNER-APPROVED — M3 proof-of-concept plan  
 **Version:** 0.1.0  
 **Date:** 2026-12-12  
 **Milestone:** M3 — Architecture and technical specifications  
 **Source branch:** `docs/m3-architecture-baseline`
 
-> This plan defines the smallest technical experiments needed to turn the M3 recommendations into evidence-backed implementation decisions. It is not production application code, a dependency lockfile or a claim that any experiment has passed.
+> The owner approved this plan on 2026-12-12. It defines the smallest technical experiments needed to turn the M3 baseline into evidence-backed implementation decisions. It is not a production implementation or a claim that any experiment has passed.
 
 ## 1. Current repository baseline
 
 The inspected `main` branch currently contains the README and planning documents only. No Android, iOS, Windows app modules, Gradle wrapper, NDK setup, Xcode project, package manifest for MixCraft, database migrations or hardware adapter implementation were found.
 
-Therefore, the first code work—after technical approval—must create a reproducible project skeleton. Do not assume that dependencies or a build pipeline already exist.
+The M3 technical baseline is approved. M4 begins by creating a reproducible Android-first project skeleton and validating the selected toolchain. Do not assume that a dependency or build pipeline has passed until CI proves it.
 
 ## 2. Experiment sequence
 
