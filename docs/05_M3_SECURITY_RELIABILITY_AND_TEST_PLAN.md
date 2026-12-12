@@ -1,8 +1,8 @@
 # MixCraft M3 — Security, Reliability and Verification Plan
 
-**Status:** DRAFT — implementation gate specification  
+**Status:** OWNER-APPROVED — M3 security and verification gates  
 **Version:** 0.1.0  
-**Date:** 2026-12-11  
+**Date:** 2026-12-12  
 **Milestone:** M3 — Architecture and technical specifications  
 **Scope:** Android first; iOS and Windows follow
 
@@ -244,3 +244,8 @@ Android AOSP lists its validated UAC1 host baseline as 1–2 channels. The Ui24R
 - [ ] Implementation backlog and delivery stages are approved.
 
 **No application code is authorized by this document.** Implementation begins only after M3 design and architecture approval.
+
+
+## Owner approval record
+
+The owner approved this security, reliability and verification plan on **2026-12-12**. The gates are mandatory implementation and release criteria. Approval of the plan is not evidence that any hardware, audio, plug-in, security or accessibility test has passed.
